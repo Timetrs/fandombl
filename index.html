@@ -3,101 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FandomBL Universe</title>
+  <title>FandomBL Universe — Community &amp; Card Market</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
+    :root {
+      --bg-1: #e0f4ff;
+      --bg-2: #f5fbff;
+      --bg-3: #fff8d6;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --primary: #0284c7;
+      --primary-2: #0ea5e9;
+      --accent: #eab308;
+      --card: rgba(255, 255, 255, 0.88);
+      --border: rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
-      color: #0f172a;
+      color: var(--ink);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.35), transparent 28%),
-        radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.35), transparent 32%),
-        linear-gradient(160deg, #e0f4ff 0%, #f5fbff 48%, #fff8d6 100%);
+        radial-gradient(circle at 10% 15%, rgba(250, 204, 21, 0.34), transparent 30%),
+        radial-gradient(circle at 90% 12%, rgba(56, 189, 248, 0.34), transparent 34%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
     }
     .topbar {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px 20px 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-badge {
-      width: 40px; height: 40px; border-radius: 14px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #fff; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; font-size: 1.15rem; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
     }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 14px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 700;
-      background: rgba(255,255,255,0.85);
-      border: 1px solid rgba(15,23,42,0.08);
-      box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+    .brand-title { font-weight: 800; font-size: 1.12rem; line-height: 1.15; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border); font-size: 0.84rem; font-weight: 700;
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
     .dot.online { background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.2); }
     .dot.error { background: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.2); }
-    .container { max-width: 1140px; margin: 16px auto 48px; padding: 0 20px; }
-    .card {
-      background: rgba(255,255,255,0.86);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.9);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(15,23,42,0.06);
-      margin-bottom: 18px;
+    .wrap { max-width: 1180px; margin: 20px auto 64px; padding: 0 20px; }
+    .announcement {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 16px; margin-bottom: 16px;
+      background: linear-gradient(90deg, rgba(254,243,199,0.95), rgba(224,242,254,0.95));
+      border: 1px solid rgba(234,179,8,0.35); font-weight: 600; font-size: 0.92rem;
     }
-    .auth-box { max-width: 440px; margin: 40px auto; }
-    h1, h2, h3 { margin-top: 0; }
+    .card {
+      background: var(--card); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.92); border-radius: var(--radius);
+      padding: 20px; box-shadow: 0 12px 32px rgba(15,23,42,0.06); margin-bottom: 16px;
+    }
     .grid { display: grid; gap: 16px; }
-    @media (min-width: 820px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
-    label { display: block; font-size: 0.85rem; font-weight: 700; margin: 10px 0 6px; color: #334155; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+    .stat-num { font-size: 1.45rem; font-weight: 800; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .auth-card { max-width: 450px; margin: 36px auto; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin: 10px 0 6px; color: #334155; }
     input, textarea, select {
       width: 100%; padding: 11px 13px; border-radius: 12px;
-      border: 1px solid #cbd5e1; background: #fff;
-      font: inherit; outline: none;
+      border: 1px solid #cbd5e1; background: #fff; font: inherit; outline: none;
     }
-    input:focus, textarea:focus, select:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2,132,199,0.14); }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 12px; border: none;
-      font: inherit; font-weight: 700; cursor: pointer;
-      transition: transform .12s ease, opacity .12s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 15px; border-radius: 12px; border: none; font: inherit; font-weight: 700;
+      cursor: pointer; transition: transform .12s ease, opacity .12s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; }
-    .btn-soft { background: #e2e8f0; color: #0f172a; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; }
+    .btn-soft { background: #e2e8f0; color: var(--ink); }
     .btn-danger { background: #fee2e2; color: #b91c1c; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .tab-btn {
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 10px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab {
       padding: 10px 16px; border-radius: 999px; border: 1px solid #cbd5e1;
-      background: rgba(255,255,255,0.7); font: inherit; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.75); font: inherit; font-weight: 700; cursor: pointer;
     }
-    .tab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .item {
-      padding: 14px; border-radius: 14px; background: #f8fafc;
-      border: 1px solid #e2e8f0; margin-top: 10px;
-    }
-    .item-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.85rem; color: #64748b; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
     .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 700;
-      background: #e0f2fe; color: #0369a1;
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; background: #e0f2fe; color: #0369a1;
     }
-    .badge.admin { background: #fef3c7; color: #92400e; }
-    .muted { color: #64748b; font-size: 0.9rem; }
-    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge.ssr { background: #fef3c7; color: #92400e; }
+    .badge.sr { background: #ede9fe; color: #5b21b6; }
+    .badge.admin { background: #fee2e2; color: #991b1b; }
+    .card-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .card-art {
+      height: 112px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 2rem; color: #fff; font-weight: 800;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+    }
+    .card-art.ssr { background: linear-gradient(135deg, #f59e0b, #ec4899); }
+    .card-art.sr { background: linear-gradient(135deg, #7c3aed, #06b6d4); }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
     .alert {
-      padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; margin-bottom: 12px;
+      padding: 12px 15px; border-radius: 14px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 600;
       background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
     }
     .alert.ok { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
@@ -106,125 +129,184 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge"><i class="fa-solid fa-star"></i></div>
-      <div>
-        <div>FandomBL Universe</div>
-        <div style="font-size:0.75rem;font-weight:600;color:#64748b;">Community &amp; Card Market</div>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge"><i class="fa-solid fa-sparkles"></i></div>
+        <div>
+          <div class="brand-title">FandomBL Universe</div>
+          <div class="brand-sub">Community Feed • Gacha &amp; Card Market</div>
+        </div>
       </div>
-    </div>
-    <div class="row">
-      <div class="status-pill" id="statusPill">
-        <span class="dot" id="statusDot"></span>
-        <span id="statusText">กำลังเชื่อมต่อ Firebase...</span>
+      <div class="row">
+        <div class="pill"><span class="dot" id="statusDot"></span><span id="statusText">กำลังเชื่อมต่อ...</span></div>
+        <button class="btn btn-soft btn-sm hidden" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> ออก</button>
       </div>
-      <button class="btn btn-soft hidden" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ</button>
     </div>
   </header>
 
-  <main class="container">
-    <div id="globalAlert" class="alert hidden"></div>
+  <main class="wrap">
+    <div id="announcementBar" class="announcement hidden">
+      <i class="fa-solid fa-bullhorn" style="color:#d97706;"></i>
+      <span id="announcementText"></span>
+    </div>
+    <div id="alertBox" class="alert hidden"></div>
 
-    <!-- AUTH VIEW -->
-    <section id="authSection" class="card auth-box">
-      <h2 style="margin-bottom:4px;">เข้าสู่ระบบ</h2>
-      <p class="muted" style="margin-top:0;">ใช้บัญชี Firebase Authentication เพื่อเข้าถึงชุมชนและตลาดการ์ด</p>
-      <div class="tabs" style="margin-bottom:12px;">
-        <button class="tab-btn active" id="modeLoginBtn" type="button">เข้าสู่ระบบ</button>
-        <button class="tab-btn" id="modeSignupBtn" type="button">สมัครสมาชิก</button>
+    <!-- AUTH -->
+    <section id="authView" class="card auth-card">
+      <h2 style="margin:0 0 4px;">เข้าสู่ระบบ FandomBL</h2>
+      <p class="muted" style="margin:0 0 14px;">ล็อกอินด้วยบัญชี Firebase Authentication เพื่อใช้งานฟีด ตลาดการ์ด และคลังสะสม</p>
+      <div class="tabs">
+        <button class="tab active" id="btnModeLogin" type="button">เข้าสู่ระบบ</button>
+        <button class="tab" id="btnModeSignup" type="button">สมัครสมาชิก</button>
       </div>
       <form id="authForm">
-        <label for="authEmail">อีเมล</label>
-        <input id="authEmail" type="email" required placeholder="you@example.com" />
-        <label for="authPassword">รหัสผ่าน</label>
-        <input id="authPassword" type="password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" />
+        <label for="emailInput">อีเมล</label>
+        <input id="emailInput" type="email" required placeholder="timewnp@gmail.com" />
+        <label for="passwordInput">รหัสผ่าน</label>
+        <input id="passwordInput" type="password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" />
         <div style="margin-top:16px;">
           <button class="btn btn-primary" id="authSubmitBtn" type="submit" style="width:100%;">
-            <i class="fa-solid fa-lock-open"></i> เข้าสู่ระบบ
+            <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
           </button>
         </div>
       </form>
     </section>
 
-    <!-- APP VIEW -->
-    <section id="appSection" class="hidden">
-      <div class="card row" style="justify-content:space-between;">
+    <!-- APP -->
+    <section id="appView" class="hidden">
+      <div class="card between">
         <div>
-          <div style="font-weight:800;font-size:1.05rem;">
-            <span id="userEmailLabel">-</span>
-            <span id="userRoleBadge" class="badge">member</span>
+          <div class="row">
+            <strong id="profileEmail" style="font-size:1.08rem;">-</strong>
+            <span id="profileRole" class="badge">member</span>
           </div>
-          <div class="muted">UID: <code id="userUidLabel">-</code></div>
+          <div class="muted">UID: <code id="profileUid">-</code></div>
         </div>
-        <div class="status-pill">
-          <i class="fa-solid fa-coins" style="color:#eab308;"></i>
-          <span><strong id="userCoinsLabel">0</strong> Coins</span>
+        <div class="row">
+          <div class="pill"><i class="fa-solid fa-coins" style="color:#eab308;"></i><span id="profileCoins">0</span> Coins</div>
+          <button class="btn btn-gold btn-sm" id="checkinBtn" type="button"><i class="fa-solid fa-gift"></i> เช็กอิน +100</button>
         </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="statPosts">0</div><div class="stat-label">โพสต์ในฟีด</div></div>
+        <div class="stat"><div class="stat-num" id="statMarket">0</div><div class="stat-label">การ์ดในตลาด</div></div>
+        <div class="stat"><div class="stat-num" id="statCards">0</div><div class="stat-label">การ์ดในคลังฉัน</div></div>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" data-tab="posts"><i class="fa-solid fa-comments"></i> ฟีดชุมชน</button>
-        <button class="tab-btn" data-tab="market"><i class="fa-solid fa-store"></i> ตลาดการ์ด</button>
-        <button class="tab-btn hidden" id="adminTabBtn" data-tab="admin"><i class="fa-solid fa-shield-halved"></i> แอดมิน</button>
+        <button class="tab active" data-view="feed"><i class="fa-solid fa-comments"></i> ฟีดชุมชน</button>
+        <button class="tab" data-view="market"><i class="fa-solid fa-store"></i> ตลาดการ์ด</button>
+        <button class="tab" data-view="gacha"><i class="fa-solid fa-wand-magic-sparkles"></i> กาชา &amp; คลังการ์ด</button>
+        <button class="tab hidden" id="adminNavBtn" data-view="admin"><i class="fa-solid fa-shield-halved"></i> แอดมิน</button>
       </div>
 
-      <!-- POSTS TAB -->
-      <div id="tab-posts" class="tab-panel">
+      <!-- FEED -->
+      <div id="view-feed" class="view-panel">
         <div class="card">
-          <h3><i class="fa-solid fa-pen-to-square"></i> สร้างโพสต์ใหม่</h3>
-          <form id="postForm">
-            <label for="postContent">ข้อความ</label>
-            <textarea id="postContent" rows="3" required placeholder="แบ่งปันเรื่องราว การ์ดที่ตามหา หรือข่าวด้อม..."></textarea>
-            <div style="margin-top:10px;">
-              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> โพสต์</button>
+          <h3 style="margin:0 0 8px;">เขียนโพสต์ใหม่</h3>
+          <form id="postForm" class="grid grid-2">
+            <div>
+              <label for="postCategory">หมวดหมู่</label>
+              <select id="postCategory">
+                <option value="รีวิวซีรีส์">รีวิวซีรีส์</option>
+                <option value="ตามหาการ์ด">ตามหาการ์ด</option>
+                <option value="ข่าวด้อม">ข่าวด้อม</option>
+                <option value="อวยเมน">อวยเมน</option>
+              </select>
+            </div>
+            <div>
+              <label for="postTag">แท็กสั้นๆ</label>
+              <input id="postTag" placeholder="#BLSeries #Photocard" />
+            </div>
+            <div style="grid-column:1/-1;">
+              <label for="postText">เนื้อหา</label>
+              <textarea id="postText" rows="3" required placeholder="พิมพ์ข้อความที่อยากแชร์กับชาวด้อม..."></textarea>
+            </div>
+            <div style="grid-column:1/-1;">
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> เผยแพร่โพสต์</button>
             </div>
           </form>
         </div>
+
         <div class="card">
-          <h3>ฟีดล่าสุด</h3>
-          <div id="postsList" class="muted">กำลังโหลดโพสต์...</div>
+          <div class="between" style="margin-bottom:10px;">
+            <h3 style="margin:0;">ฟีดล่าสุด</h3>
+            <div class="row">
+              <select id="feedFilter" style="width:auto;padding:7px 11px;">
+                <option value="ALL">ทุกหมวด</option>
+                <option value="รีวิวซีรีส์">รีวิวซีรีส์</option>
+                <option value="ตามหาการ์ด">ตามหาการ์ด</option>
+                <option value="ข่าวด้อม">ข่าวด้อม</option>
+                <option value="อวยเมน">อวยเมน</option>
+              </select>
+              <input id="feedSearch" placeholder="ค้นหาโพสต์..." style="width:190px;padding:7px 11px;" />
+            </div>
+          </div>
+          <div id="postsContainer" class="grid"></div>
         </div>
       </div>
 
-      <!-- MARKET TAB -->
-      <div id="tab-market" class="tab-panel hidden">
+      <!-- MARKET -->
+      <div id="view-market" class="view-panel hidden">
         <div class="card">
-          <h3><i class="fa-solid fa-tag"></i> ลงขายการ์ด / สินค้า</h3>
+          <h3 style="margin:0 0 8px;">ลงขายการ์ด / สินค้าในตลาด</h3>
           <form id="marketForm" class="grid grid-2">
             <div>
-              <label for="itemTitle">ชื่อสินค้า</label>
-              <input id="itemTitle" required placeholder="เช่น การ์ดสุ่ม limited edition" />
+              <label for="marketTitle">ชื่อการ์ด / สินค้า</label>
+              <input id="marketTitle" required placeholder="เช่น โฟโต้การ์ดงานแฟนมีต" />
             </div>
             <div>
-              <label for="itemPrice">ราคา (Coins)</label>
-              <input id="itemPrice" type="number" min="1" required placeholder="100" />
+              <label for="marketRarity">ระดับ</label>
+              <select id="marketRarity">
+                <option value="R">R</option>
+                <option value="SR">SR</option>
+                <option value="SSR">SSR</option>
+              </select>
             </div>
-            <div style="grid-column: 1 / -1;">
-              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> ลงขาย</button>
+            <div>
+              <label for="marketPrice">ราคา (Coins)</label>
+              <input id="marketPrice" type="number" min="1" required placeholder="150" />
+            </div>
+            <div class="row" style="align-items:flex-end;">
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-tag"></i> ลงขาย</button>
             </div>
           </form>
         </div>
+
         <div class="card">
-          <h3>รายการในตลาด</h3>
-          <div id="marketList" class="muted">กำลังโหลดรายการ...</div>
+          <h3 style="margin:0 0 10px;">รายการในตลาด</h3>
+          <div id="marketContainer" class="grid grid-3"></div>
         </div>
       </div>
 
-      <!-- ADMIN TAB -->
-      <div id="tab-admin" class="tab-panel hidden">
+      <!-- GACHA & COLLECTION -->
+      <div id="view-gacha" class="view-panel hidden">
+        <div class="card between">
+          <div>
+            <h3 style="margin:0 0 4px;">สุ่มกาชาการ์ดด้อม</h3>
+            <div class="muted">ใช้ 120 Coins ต่อการสุ่ม 1 ครั้ง (โอกาสได้ R / SR / SSR)</div>
+          </div>
+          <button class="btn btn-gold" id="gachaBtn" type="button"><i class="fa-solid fa-dice"></i> สุ่มการ์ด (120 Coins)</button>
+        </div>
         <div class="card">
-          <h3><i class="fa-solid fa-bullhorn"></i> ประกาศระบบ (meta/announcement)</h3>
-          <form id="metaForm">
-            <label for="metaText">ข้อความประกาศ</label>
-            <input id="metaText" placeholder="ข้อความที่ต้องการแจ้งสมาชิกทุกคน" />
-            <div style="margin-top:10px;">
-              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> บันทึกประกาศ</button>
-            </div>
+          <h3 style="margin:0 0 10px;">คลังการ์ดของฉัน</h3>
+          <div id="collectionContainer" class="grid grid-3"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div id="view-admin" class="view-panel hidden">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">ประกาศระบบ (meta/announcement)</h3>
+          <form id="announcementForm" class="row">
+            <input id="announcementInput" placeholder="ข้อความประกาศสำคัญ..." style="flex:1;min-width:240px;" />
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> บันทึกประกาศ</button>
           </form>
         </div>
         <div class="card">
-          <h3><i class="fa-solid fa-users"></i> จัดการสมาชิก (users)</h3>
-          <div id="usersList" class="muted">กำลังโหลดสมาชิก...</div>
+          <h3 style="margin:0 0 10px;">รายชื่อสมาชิก (users)</h3>
+          <div id="adminUsersContainer" class="grid"></div>
         </div>
       </div>
     </section>
@@ -234,7 +316,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script>
-    // แก้ค่า 3 ช่องที่มีคำว่า "ใส่_..." ให้ตรงกับโปรเจกต์ fadndomBL ใน Firebase Project Settings
     const FIREBASE_CONFIG = {
       apiKey: "ใส่_API_KEY_ของ_fadndomBL",
       authDomain: "fadndombl.firebaseapp.com",
@@ -244,269 +325,351 @@
       appId: "ใส่_APP_ID"
     };
 
+    const GACHA_POOL = [
+      { id: "ssr-1", name: "Midnight Encore SSR", rarity: "SSR", icon: "fa-crown" },
+      { id: "ssr-2", name: "Golden Stage SSR", rarity: "SSR", icon: "fa-gem" },
+      { id: "sr-1",  name: "Polaroid Kiss SR",   rarity: "SR",  icon: "fa-camera-retro" },
+      { id: "sr-2",  name: "Rainy Cafe SR",     rarity: "SR",  icon: "fa-mug-hot" },
+      { id: "r-1",   name: "Practice Room R",   rarity: "R",   icon: "fa-music" },
+      { id: "r-2",   name: "Fanlight Wave R",   rarity: "R",   icon: "fa-lightbulb" }
+    ];
+
     const $ = (id) => document.getElementById(id);
-    const statusDot = $("statusDot");
-    const statusText = $("statusText");
-    const globalAlert = $("globalAlert");
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
     function showAlert(msg, ok = false) {
-      globalAlert.textContent = msg;
-      globalAlert.className = "alert" + (ok ? " ok" : "");
-      globalAlert.classList.remove("hidden");
+      const el = $("alertBox");
+      el.textContent = msg;
+      el.className = "alert" + (ok ? " ok" : "");
+      el.classList.remove("hidden");
     }
-    function hideAlert() { globalAlert.classList.add("hidden"); }
+    function hideAlert() { $("alertBox").classList.add("hidden"); }
 
-    function setStatus(state, text) {
-      statusDot.className = "dot " + state;
-      statusText.textContent = text;
-    }
-
-    let auth, db;
-    let currentUser = null;
-    let currentProfile = null;
-    let authMode = "login";
-    let unsubs = [];
+    let auth = null, db = null, currentUser = null, profile = null, mode = "login";
+    let postsCache = [], marketCache = [], unsubs = [];
 
     try {
       if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       auth = firebase.auth();
       db = firebase.firestore();
-      setStatus("online", "Firebase ออนไลน์ (" + FIREBASE_CONFIG.projectId + ")");
-    } catch (e) {
-      setStatus("error", "Firebase ตั้งค่าไม่ถูกต้อง");
-      showAlert("เริ่มใช้งาน Firebase ไม่สำเร็จ: " + e.message);
+      $("statusDot").className = "dot online";
+      $("statusText").textContent = "Firebase ออนไลน์ (" + FIREBASE_CONFIG.projectId + ")";
+    } catch (err) {
+      $("statusDot").className = "dot error";
+      $("statusText").textContent = "ตั้งค่า Firebase ไม่ครบ";
+      showAlert("เริ่มใช้งาน Firebase ไม่สำเร็จ: " + err.message);
     }
 
-    function clearUnsubs() {
-      unsubs.forEach((fn) => typeof fn === "function" && fn());
-      unsubs = [];
-    }
+    function clearSubs() { unsubs.forEach((fn) => fn && fn()); unsubs = []; }
+    function isStaff() { return profile && ["admin", "staff"].includes(profile.role); }
 
-    // Auth Mode Toggle
-    $("modeLoginBtn").onclick = () => {
-      authMode = "login";
-      $("modeLoginBtn").classList.add("active");
-      $("modeSignupBtn").classList.remove("active");
-      $("authSubmitBtn").innerHTML = '<i class="fa-solid fa-lock-open"></i> เข้าสู่ระบบ';
+    $("btnModeLogin").onclick = () => {
+      mode = "login";
+      $("btnModeLogin").classList.add("active");
+      $("btnModeSignup").classList.remove("active");
+      $("authSubmitBtn").innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ';
     };
-    $("modeSignupBtn").onclick = () => {
-      authMode = "signup";
-      $("modeSignupBtn").classList.add("active");
-      $("modeLoginBtn").classList.remove("active");
+    $("btnModeSignup").onclick = () => {
+      mode = "signup";
+      $("btnModeSignup").classList.add("active");
+      $("btnModeLogin").classList.remove("active");
       $("authSubmitBtn").innerHTML = '<i class="fa-solid fa-user-plus"></i> สมัครสมาชิก';
     };
 
-    // Login / Signup
     $("authForm").onsubmit = async (e) => {
       e.preventDefault();
       hideAlert();
-      const email = $("authEmail").value.trim();
-      const password = $("authPassword").value;
+      const email = $("emailInput").value.trim();
+      const pass = $("passwordInput").value;
       try {
-        if (authMode === "login") {
-          await auth.signInWithEmailAndPassword(email, password);
+        if (mode === "login") {
+          await auth.signInWithEmailAndPassword(email, pass);
         } else {
-          const cred = await auth.createUserWithEmailAndPassword(email, password);
+          const cred = await auth.createUserWithEmailAndPassword(email, pass);
           await db.collection("users").doc(cred.user.uid).set({
-            email: cred.user.email,
-            role: "member",
-            coins: 1000,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            email: cred.user.email, role: "member", coins: 1000, ownedCards: []
           });
-          showAlert("สมัครสมาชิกสำเร็จและสร้างโปรไฟล์เรียบร้อยแล้ว", true);
+          showAlert("สมัครสมาชิกสำเร็จแล้ว", true);
         }
       } catch (err) {
-        showAlert("ดำเนินการไม่สำเร็จ: " + err.message);
+        showAlert("Auth ล้มเหลว: " + err.message + " (ตรวจ Authorized domains / AdBlock / เครือข่าย)");
       }
     };
 
-    $("logoutBtn").onclick = () => auth.signOut();
+    $("logoutBtn").onclick = () => auth && auth.signOut();
 
-    // Tabs
-    document.querySelectorAll("[data-tab]").forEach((btn) => {
+    document.querySelectorAll("[data-view]").forEach((btn) => {
       btn.onclick = () => {
-        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-view]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const target = btn.getAttribute("data-tab");
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
-        $("tab-" + target).classList.remove("hidden");
+        const v = btn.getAttribute("data-view");
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.add("hidden"));
+        $("view-" + v).classList.remove("hidden");
       };
     });
 
-    function isAdmin() {
-      return currentProfile && ["admin", "staff"].includes(currentProfile.role);
+    function renderProfile() {
+      $("profileEmail").textContent = currentUser.email;
+      $("profileUid").textContent = currentUser.uid;
+      $("profileRole").textContent = profile.role || "member";
+      $("profileRole").className = "badge" + (isStaff() ? " admin" : "");
+      $("profileCoins").textContent = Number(profile.coins || 0);
+      $("statCards").textContent = (profile.ownedCards || []).length;
+      $("adminNavBtn").classList.toggle("hidden", !isStaff());
+      renderCollection();
     }
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
+    function renderCollection() {
+      const cards = profile?.ownedCards || [];
+      if (!cards.length) {
+        $("collectionContainer").innerHTML = '<div class="muted">ยังไม่มีการ์ดในคลัง ลองกดสุ่มกาชาด้านบนได้เลย</div>';
+        return;
+      }
+      $("collectionContainer").innerHTML = cards.map((c) => {
+        const r = (c.rarity || "R").toLowerCase();
+        return `<div class="card-item">
+          <div class="card-art ${r}"><i class="fa-solid ${esc(c.icon || "fa-star")}"></i></div>
+          <div class="between"><strong>${esc(c.name)}</strong><span class="badge ${r}">${esc(c.rarity)}</span></div>
+        </div>`;
+      }).join("");
     }
 
-    // Create Post
+    function renderPosts() {
+      const filter = $("feedFilter").value;
+      const q = $("feedSearch").value.trim().toLowerCase();
+      const rows = postsCache.filter((p) => {
+        if (filter !== "ALL" && p.category !== filter) return false;
+        if (q && !(p.content || "").toLowerCase().includes(q) && !(p.tag || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+      $("statPosts").textContent = postsCache.length;
+      if (!rows.length) {
+        $("postsContainer").innerHTML = '<div class="muted">ไม่พบโพสต์</div>';
+        return;
+      }
+      $("postsContainer").innerHTML = rows.map((p) => {
+        const likes = p.likes || [];
+        const liked = currentUser && likes.includes(currentUser.uid);
+        const canDel = currentUser && (p.authorUid === currentUser.uid || isStaff());
+        return `<div class="card-item">
+          <div class="between">
+            <div class="row"><span class="badge">${esc(p.category || "ทั่วไป")}</span><span class="muted">${esc(p.authorEmail || p.authorUid)}</span></div>
+            ${canDel ? `<button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">ลบ</button>` : ""}
+          </div>
+          <div style="white-space:pre-wrap;">${esc(p.content)}</div>
+          <div class="between">
+            <span class="muted">${esc(p.tag || "")}</span>
+            <button class="btn btn-soft btn-sm" onclick="toggleLike('${p.id}')">
+              <i class="${liked ? "fa-solid" : "fa-regular"} fa-heart" style="color:#e11d48;"></i> ${likes.length}
+            </button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderMarket() {
+      $("statMarket").textContent = marketCache.length;
+      if (!marketCache.length) {
+        $("marketContainer").innerHTML = '<div class="muted">ยังไม่มีการ์ดวางขายในตลาด</div>';
+        return;
+      }
+      $("marketContainer").innerHTML = marketCache.map((m) => {
+        const r = (m.rarity || "R").toLowerCase();
+        const isOwner = currentUser && m.sellerUid === currentUser.uid;
+        const canDel = isOwner || isStaff();
+        return `<div class="card-item">
+          <div class="card-art ${r}"><i class="fa-solid fa-clone"></i></div>
+          <div class="between"><strong>${esc(m.title)}</strong><span class="badge ${r}">${esc(m.rarity || "R")}</span></div>
+          <div class="muted">ผู้ขาย: ${esc(m.sellerEmail || m.sellerUid)}</div>
+          <div class="between">
+            <strong>${Number(m.price || 0)} Coins</strong>
+            <div class="row">
+              ${!isOwner ? `<button class="btn btn-primary btn-sm" onclick="buyItem('${m.id}')">ซื้อ</button>` : ""}
+              ${canDel ? `<button class="btn btn-danger btn-sm" onclick="deleteMarket('${m.id}')">ลบ</button>` : ""}
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    $("feedFilter").onchange = renderPosts;
+    $("feedSearch").oninput = renderPosts;
+
     $("postForm").onsubmit = async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
-      const content = $("postContent").value.trim();
-      if (!content) return;
       try {
         await db.collection("posts").add({
-          content,
+          category: $("postCategory").value,
+          tag: $("postTag").value.trim(),
+          content: $("postText").value.trim(),
           authorUid: currentUser.uid,
           authorEmail: currentUser.email,
+          likes: [],
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        $("postContent").value = "";
-        hideAlert();
-      } catch (err) {
-        showAlert("โพสต์ไม่สำเร็จ: " + err.message);
-      }
+        $("postText").value = "";
+        $("postTag").value = "";
+      } catch (err) { showAlert("โพสต์ไม่สำเร็จ: " + err.message); }
     };
 
-    // Create Market Item
     $("marketForm").onsubmit = async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
-      const title = $("itemTitle").value.trim();
-      const price = Number($("itemPrice").value);
       try {
         await db.collection("market").add({
-          title,
-          price,
+          title: $("marketTitle").value.trim(),
+          rarity: $("marketRarity").value,
+          price: Number($("marketPrice").value),
           sellerUid: currentUser.uid,
           sellerEmail: currentUser.email,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        $("itemTitle").value = "";
-        $("itemPrice").value = "";
-        hideAlert();
-      } catch (err) {
-        showAlert("ลงขายไม่สำเร็จ: " + err.message);
-      }
+        $("marketTitle").value = "";
+        $("marketPrice").value = "";
+      } catch (err) { showAlert("ลงขายไม่สำเร็จ: " + err.message); }
     };
 
-    // Update Announcement (Admin)
-    $("metaForm").onsubmit = async (e) => {
+    $("checkinBtn").onclick = async () => {
+      const today = new Date().toISOString().slice(0, 10);
+      if (profile.lastCheckin === today) return showAlert("วันนี้เช็กอินรับเหรียญไปแล้วครับ", true);
+      try {
+        const nextCoins = Number(profile.coins || 0) + 100;
+        await db.collection("users").doc(currentUser.uid).update({ coins: nextCoins, lastCheckin: today });
+        profile.coins = nextCoins;
+        profile.lastCheckin = today;
+        renderProfile();
+        showAlert("เช็กอินสำเร็จ +100 Coins", true);
+      } catch (err) { showAlert("เช็กอินไม่สำเร็จ: " + err.message); }
+    };
+
+    $("gachaBtn").onclick = async () => {
+      const cost = 120;
+      const coins = Number(profile.coins || 0);
+      if (coins < cost) return showAlert("Coins ไม่พอสำหรับการสุ่ม (ต้องการ 120 Coins)");
+      const roll = Math.random();
+      const tier = roll < 0.12 ? "SSR" : roll < 0.42 ? "SR" : "R";
+      const pool = GACHA_POOL.filter((c) => c.rarity === tier);
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      const nextCards = [...(profile.ownedCards || []), { ...picked, pulledAt: Date.now() }];
+      try {
+        await db.collection("users").doc(currentUser.uid).update({ coins: coins - cost, ownedCards: nextCards });
+        profile.coins = coins - cost;
+        profile.ownedCards = nextCards;
+        renderProfile();
+        showAlert(`สุ่มได้ ${picked.name} (${picked.rarity})!`, true);
+      } catch (err) { showAlert("สุ่มกาชาไม่สำเร็จ: " + err.message); }
+    };
+
+    $("announcementForm").onsubmit = async (e) => {
       e.preventDefault();
       try {
         await db.collection("meta").doc("announcement").set({
-          text: $("metaText").value.trim(),
+          text: $("announcementInput").value.trim(),
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        showAlert("บันทึกประกาศแล้ว", true);
-      } catch (err) {
-        showAlert("บันทึกประกาศไม่สำเร็จ: " + err.message);
-      }
+        showAlert("อัปเดตประกาศระบบแล้ว", true);
+      } catch (err) { showAlert("บันทึกประกาศไม่สำเร็จ: " + err.message); }
     };
 
-    function subscribeCollections() {
-      // Posts
-      unsubs.push(
-        db.collection("posts").orderBy("createdAt", "desc").limit(50).onSnapshot((snap) => {
-          if (snap.empty) { $("postsList").innerHTML = '<div class="muted">ยังไม่มีโพสต์</div>'; return; }
-          $("postsList").innerHTML = snap.docs.map((doc) => {
-            const d = doc.data();
-            const canDel = currentUser && (d.authorUid === currentUser.uid || isAdmin());
-            return `
-              <div class="item">
-                <div class="item-head">
-                  <span><i class="fa-solid fa-user"></i> ${escapeHtml(d.authorEmail || d.authorUid)}</span>
-                  ${canDel ? `<button class="btn btn-danger" style="padding:4px 10px;font-size:0.75rem;" onclick="delPost('${doc.id}')">ลบ</button>` : ""}
-                </div>
-                <div style="margin-top:8px;white-space:pre-wrap;">${escapeHtml(d.content)}</div>
-              </div>`;
-          }).join("");
-        }, (err) => showAlert("อ่าน posts ไม่ได้: " + err.message))
-      );
+    window.toggleLike = async (id) => {
+      const p = postsCache.find((x) => x.id === id);
+      if (!p) return;
+      const likes = new Set(p.likes || []);
+      if (likes.has(currentUser.uid)) likes.delete(currentUser.uid); else likes.add(currentUser.uid);
+      try { await db.collection("posts").doc(id).update({ likes: [...likes] }); }
+      catch (err) { showAlert("กดไลก์ไม่สำเร็จ: " + err.message); }
+    };
 
-      // Market
-      unsubs.push(
-        db.collection("market").orderBy("createdAt", "desc").limit(50).onSnapshot((snap) => {
-          if (snap.empty) { $("marketList").innerHTML = '<div class="muted">ยังไม่มีสินค้าในตลาด</div>'; return; }
-          $("marketList").innerHTML = snap.docs.map((doc) => {
-            const d = doc.data();
-            const canDel = currentUser && (d.sellerUid === currentUser.uid || isAdmin());
-            return `
-              <div class="item">
-                <div class="item-head">
-                  <span>ผู้ขาย: ${escapeHtml(d.sellerEmail || d.sellerUid)}</span>
-                  ${canDel ? `<button class="btn btn-danger" style="padding:4px 10px;font-size:0.75rem;" onclick="delMarket('${doc.id}')">ลบ</button>` : ""}
-                </div>
-                <div class="row" style="justify-content:space-between;margin-top:6px;">
-                  <strong>${escapeHtml(d.title)}</strong>
-                  <span class="badge">${Number(d.price || 0)} Coins</span>
-                </div>
-              </div>`;
-          }).join("");
-        }, (err) => showAlert("อ่าน market ไม่ได้: " + err.message))
-      );
-
-      // Admin: Users list
-      if (isAdmin()) {
-        unsubs.push(
-          db.collection("users").limit(100).onSnapshot((snap) => {
-            $("usersList").innerHTML = snap.docs.map((doc) => {
-              const d = doc.data();
-              return `
-                <div class="item row" style="justify-content:space-between;">
-                  <div>
-                    <strong>${escapeHtml(d.email || doc.id)}</strong>
-                    <div class="muted">UID: ${escapeHtml(doc.id)}</div>
-                  </div>
-                  <div class="row">
-                    <span class="badge ${d.role === 'admin' ? 'admin' : ''}">${escapeHtml(d.role || 'member')}</span>
-                    <span class="badge">${Number(d.coins || 0)} Coins</span>
-                  </div>
-                </div>`;
-            }).join("");
-          }, (err) => showAlert("อ่าน users ไม่ได้: " + err.message))
-        );
-      }
-    }
-
-    window.delPost = async (id) => {
+    window.deletePost = async (id) => {
       try { await db.collection("posts").doc(id).delete(); }
       catch (err) { showAlert("ลบโพสต์ไม่สำเร็จ: " + err.message); }
     };
-    window.delMarket = async (id) => {
+
+    window.deleteMarket = async (id) => {
       try { await db.collection("market").doc(id).delete(); }
       catch (err) { showAlert("ลบรายการไม่สำเร็จ: " + err.message); }
     };
 
+    window.buyItem = async (id) => {
+      const item = marketCache.find((x) => x.id === id);
+      if (!item) return;
+      const price = Number(item.price || 0);
+      const coins = Number(profile.coins || 0);
+      if (coins < price) return showAlert("Coins ไม่พอซื้อรายการนี้");
+      try {
+        const nextCards = [...(profile.ownedCards || []), {
+          id: item.id, name: item.title, rarity: item.rarity || "R", icon: "fa-bag-shopping"
+        }];
+        await db.collection("users").doc(currentUser.uid).update({ coins: coins - price, ownedCards: nextCards });
+        await db.collection("market").doc(id).delete();
+        profile.coins = coins - price;
+        profile.ownedCards = nextCards;
+        renderProfile();
+        showAlert(`ซื้อ "${item.title}" สำเร็จแล้ว`, true);
+      } catch (err) { showAlert("ซื้อไม่สำเร็จ: " + err.message); }
+    };
+
+    function startListeners() {
+      unsubs.push(db.collection("meta").doc("announcement").onSnapshot((snap) => {
+        const text = snap.exists ? snap.data().text : "";
+        $("announcementBar").classList.toggle("hidden", !text);
+        $("announcementText").textContent = text || "";
+        if (text) $("announcementInput").value = text;
+      }, () => {}));
+
+      unsubs.push(db.collection("posts").orderBy("createdAt", "desc").limit(60).onSnapshot((snap) => {
+        postsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderPosts();
+      }, (err) => showAlert("โหลดโพสต์ไม่สำเร็จ: " + err.message)));
+
+      unsubs.push(db.collection("market").orderBy("createdAt", "desc").limit(60).onSnapshot((snap) => {
+        marketCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderMarket();
+      }, (err) => showAlert("โหลดตลาดไม่สำเร็จ: " + err.message)));
+
+      if (isStaff()) {
+        unsubs.push(db.collection("users").limit(100).onSnapshot((snap) => {
+          $("adminUsersContainer").innerHTML = snap.docs.map((d) => {
+            const u = d.data();
+            return `<div class="card-item between">
+              <div><strong>${esc(u.email || d.id)}</strong><div class="muted">UID: ${esc(d.id)}</div></div>
+              <div class="row">
+                <span class="badge ${u.role === "admin" ? "admin" : ""}">${esc(u.role || "member")}</span>
+                <span class="badge">${Number(u.coins || 0)} Coins</span>
+              </div>
+            </div>`;
+          }).join("");
+        }, (err) => showAlert("โหลดรายชื่อสมาชิกไม่สำเร็จ: " + err.message)));
+      }
+    }
+
     if (auth) {
       auth.onAuthStateChanged(async (user) => {
-        clearUnsubs();
+        clearSubs();
         currentUser = user;
         hideAlert();
         if (!user) {
-          currentProfile = null;
-          $("authSection").classList.remove("hidden");
-          $("appSection").classList.add("hidden");
+          profile = null;
+          $("authView").classList.remove("hidden");
+          $("appView").classList.add("hidden");
           $("logoutBtn").classList.add("hidden");
           return;
         }
-        $("authSection").classList.add("hidden");
-        $("appSection").classList.remove("hidden");
+        $("authView").classList.add("hidden");
+        $("appView").classList.remove("hidden");
         $("logoutBtn").classList.remove("hidden");
-        $("userEmailLabel").textContent = user.email;
-        $("userUidLabel").textContent = user.uid;
-
         try {
-          const docRef = db.collection("users").doc(user.uid);
-          const snap = await docRef.get();
+          const ref = db.collection("users").doc(user.uid);
+          const snap = await ref.get();
           if (snap.exists) {
-            currentProfile = snap.data();
+            profile = snap.data();
           } else {
-            currentProfile = { email: user.email, role: "member", coins: 1000 };
-            await docRef.set(currentProfile);
+            profile = { email: user.email, role: "member", coins: 1000, ownedCards: [] };
+            await ref.set(profile);
           }
-          $("userRoleBadge").textContent = currentProfile.role || "member";
-          $("userRoleBadge").className = "badge" + (isAdmin() ? " admin" : "");
-          $("userCoinsLabel").textContent = Number(currentProfile.coins || 0);
-          $("adminTabBtn").classList.toggle("hidden", !isAdmin());
-          subscribeCollections();
+          renderProfile();
+          startListeners();
         } catch (err) {
-          showAlert("โหลดโปรไฟล์ผู้ใช้ไม่สำเร็จ: " + err.message);
+          showAlert("โหลดโปรไฟล์ไม่สำเร็จ: " + err.message);
         }
       });
     }
